@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-032546-A27B-WuEvenBasePandigitalPrefixes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f3bba4c35eec5be6b16050f990e442a5a2a0b3abadb76fd4289ee3dcc4b9657c",
+      "source": {
+        "revision": "144e108c5c061b5d68fa856954e12c5ff4e84716",
+        "path": "README.md",
+        "sha256": "a163cbdf21a9f3c6b7a278bf2b8a2d95486f8a57afc6c814c990925752451933",
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "Chai Wah Wu, OEIS A256112, revision thirty one, lines five through seven, question about even bases above sixteen.",
+        "prior_credit": "Chai Wah Wu posed this question when introducing the sequence. M. F. Hasler clarified the difference from Martin Fuller’s sequence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every even integer $b>16$ there is no base-$b$ pandigital number whose first $i$ digits form a multiple of $i$ for every $1\\le i\\le b-1$?",
+          "title": "Are pandigital numbers with divisible proper prefixes impossible in even bases above sixteen",
+          "value": "The question covers every larger even base and includes arrangements whose last digit is nonzero."
+        },
+        "zh": {
+          "statement": "对每个大于 $16$ 的偶整数 $b$，是否都不存在这样的 $b$ 进制全数字数，使得对每个 $1\\le i\\le b-1$，前 $i$ 位构成的数都是 $i$ 的倍数？",
+          "title": "大于十六的偶数进制中是否不存在每个非空真前缀均能被长度整除的全数字数",
+          "value": "问题覆盖所有更大的偶数进制，也允许最后一位非零。"
+        }
+      }
+    }
+  }
 }
