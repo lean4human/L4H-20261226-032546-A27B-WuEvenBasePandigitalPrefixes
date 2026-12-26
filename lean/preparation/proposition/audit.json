@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Base two permits the list one then zero. Leading zero is excluded even when the other tests hold.",
+      "clause": "digits",
+      "conclusion": "The list represents a genuine b-digit numeral whose digits are all distinct.",
+      "definitions": "Permutation of range b requires each digit from zero through b minus one exactly once.",
+      "dependencies": "Length and digit bounds follow from the same permutation. They are not additional restrictions.",
+      "hypotheses": "The first digit cannot be zero. The permutation condition makes a missing first digit impossible.",
+      "nonvacuity": "The independent enumerator verified the binary numeral ten and rejected the reversal as a leading-zero list.",
+      "quantifiers": "The digit list has length b for every claimed base b at least two.",
+      "scope_and_credit": "This is the pandigital convention referenced in the definition and in A061845.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix evaluates to zero. For the first digit the expression evaluates to that digit.",
+      "clause": "read",
+      "conclusion": "The Lean expression gives exactly the usual left-to-right positional value.",
+      "definitions": "Mathlib ofDigits takes little-endian digits, so the reversed left prefix supplies the required order.",
+      "dependencies": "The pinned Nat.ofDigits equations give the reversal and fold justification.",
+      "hypotheses": "Appending a digit d to a prefix value P creates the new value b times P plus d.",
+      "nonvacuity": "For the supplied base-seven example the prefix two-zero evaluates to fourteen, consistent with the definition.",
+      "quantifiers": "Every nonempty prefix length refers to the same list in the chosen base.",
+      "scope_and_credit": "Wu's entry uses the ordinary meaning of a number formed from the first digits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For base two the sole constrained prefix has length one. The full numeral is never tested here.",
+      "clause": "prefix",
+      "conclusion": "Only nonempty proper prefixes must satisfy the test.",
+      "definitions": "The expression takes exactly the first i entries and reverses them for evaluation.",
+      "dependencies": "The last digit remains subject to the permutation requirement and the value formula only.",
+      "hypotheses": "The permutation has length b, so no requested prefix exceeds the available digits.",
+      "nonvacuity": "The first six prefixes of the base-seven example all satisfy the condition.",
+      "quantifiers": "The quantified length i satisfies one at most i and i at most b minus one.",
+      "scope_and_credit": "This matches the distinction drawn by Wu and Hasler between the two OEIS entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-one test is always true. The full-length test belongs only to A111456.",
+      "clause": "divides",
+      "conclusion": "Each required prefix is a multiple of its length in the same base as the full numeral.",
+      "definitions": "Natural divisibility gives the exact integer multiple relation rather than a real inequality.",
+      "dependencies": "The decimal replay accumulates each modular value in its decoded base.",
+      "hypotheses": "The tested length is positive, so the zero-divisor convention does not arise.",
+      "nonvacuity": "The example's length-six prefix is 35316, which is six times 5886.",
+      "quantifiers": "Every allowed prefix has its own required positive divisor equal to its length.",
+      "scope_and_credit": "The divisibility clause is stated in Wu's line five and implemented by the source generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The author table lists three base-sixteen witnesses, all outside the quantified range.",
+      "clause": "strict",
+      "conclusion": "The earliest admissible even base is eighteen. No claim about base sixteen is imposed.",
+      "definitions": "The bound sixteen is the endpoint mentioned in the original question.",
+      "dependencies": "The cutoff is by base rather than by integer magnitude or list index.",
+      "hypotheses": "The additional parity condition is still required for every base above the endpoint.",
+      "nonvacuity": "Exact enumeration reproduces those three witnesses and exhausts bases eighteen and twenty without a solution.",
+      "quantifiers": "The base is universally quantified and must be strictly larger than sixteen.",
+      "scope_and_credit": "The strict inequality follows the wording above sixteen in the fixed OEIS comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base eighteen is in range. Base nineteen is outside the quantified parity condition.",
+      "clause": "even",
+      "conclusion": "Odd bases are outside the proposed nonexistence statement.",
+      "definitions": "Divisibility by two is the standard parity statement for a natural base.",
+      "dependencies": "The last-unused-digit calculation in Gill applies precisely to even bases and leaves two possible digits.",
+      "hypotheses": "The strict lower bound excludes smaller even bases and zero.",
+      "nonvacuity": "The base-seven example is a useful control which satisfies the digit rule without meeting the even hypothesis.",
+      "quantifiers": "The parity hypothesis covers every natural base divisible by two.",
+      "scope_and_credit": "The question as printed explicitly limits the proposed exclusion to even bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A valid prefix with b minus one distinct digits can always be completed by the single remaining digit.",
+      "clause": "none",
+      "conclusion": "A single compliant list in one even base above sixteen would refute the statement.",
+      "definitions": "The negated existential ranges over all orderings of the complete digit set.",
+      "dependencies": "Gill's necessary condition does not make existence impossible when the final digit is zero or b minus one.",
+      "hypotheses": "Every candidate must satisfy only proper-prefix divisibility, including at length b minus one.",
+      "nonvacuity": "The exhaustive cases eighteen and twenty supply local evidence, with all larger even bases outside this computation.",
+      "quantifiers": "For every admissible base the conclusion excludes all digit lists satisfying wuDigits.",
+      "scope_and_credit": "This accurately preserves the open yes-or-no question from Wu rather than attributing a proof to the source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9501a9a5d53289f9e2d9543c0fade23951c4229ec4d91f986e9b440aa272fd36",
+  "repository": "lean4human/L4H-20261226-032546-A27B-WuEvenBasePandigitalPrefixes",
+  "reviewer_operation": "site-review-h_kZYf2rPlBCrMpeslYauC-ewdKTcQ5WvKrbSdyiiek",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The edition explicitly asks about every even base strictly above sixteen. The target leaves final-position divisibility unrestricted. Gill's Theorem 5.2 proves only that the remaining digit is zero or b minus one after a legal proper prefix. I exhausted bases eighteen and twenty and found no solutions, without drawing a conclusion about larger bases. The question is an unresolved infinite range with a concrete witness format for any counterexample.",
+  "source_digest": "a163cbdf21a9f3c6b7a278bf2b8a2d95486f8a57afc6c814c990925752451933",
+  "target_id": "proposition"
+}

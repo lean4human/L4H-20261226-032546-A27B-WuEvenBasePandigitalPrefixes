@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f3bba4c35eec5be6b16050f990e442a5a2a0b3abadb76fd4289ee3dcc4b9657c",
-      "source": {
-        "revision": "144e108c5c061b5d68fa856954e12c5ff4e84716",
-        "path": "README.md",
-        "sha256": "a163cbdf21a9f3c6b7a278bf2b8a2d95486f8a57afc6c814c990925752451933",
-        "authors": [
-          "Chai Wah Wu"
-        ],
-        "locator": "Chai Wah Wu, OEIS A256112, revision thirty one, lines five through seven, question about even bases above sixteen.",
-        "prior_credit": "Chai Wah Wu posed this question when introducing the sequence. M. F. Hasler clarified the difference from Martin Fuller’s sequence."
-      },
       "reading": {
         "en": {
           "statement": "Is it true that for every even integer $b>16$ there is no base-$b$ pandigital number whose first $i$ digits form a multiple of $i$ for every $1\\le i\\le b-1$?",
@@ -35,7 +23,43 @@
           "title": "大于十六的偶数进制中是否不存在每个非空真前缀均能被长度整除的全数字数",
           "value": "问题覆盖所有更大的偶数进制，也允许最后一位非零。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Base sixteen and all odd bases lie outside this assertion. One witness in a larger even base would refute it. The last digit need not be zero.",
+        "correspondence": {
+          "conclusion": "No permissible digit list exists in any even base greater than sixteen.",
+          "correspondence": "The outer natural variable ranges over all even bases strictly above sixteen. For each such base the negated existence covers every permutation of its digits with a nonzero first place. Only prefix lengths strictly below the base are tested.",
+          "definitions": "Use a natural base at least two and a permutation of all digits from zero through one less than the base, with the first entry nonzero. Read a prefix from the most significant digit. Reverse it for the units first convention of Nat.ofDigits. Test each nonempty prefix except the full number.",
+          "hypotheses": "Let $b\\ge2$ be an integer. Arrange the digits $0,1,\\ldots,b-1$ in a list $d_1,\\ldots,d_b$, each used exactly once, with $d_1\\ne0$. Read from the left in base $b$, setting $P_0=0$ and $P_i=bP_{i-1}+d_i$. Require $i\\mid P_i$ for $1\\le i\\le b-1$. The value is $P_b$. There is no divisibility test at $i=b$.",
+          "reviewer": "site-review-h_kZYf2rPlBCrMpeslYauC-ewdKTcQ5WvKrbSdyiiek",
+          "scope": "Base sixteen and all odd bases lie outside this assertion. One witness in a larger even base would refute it. The last digit need not be zero.",
+          "source_statement": "Is it true that for every even integer $b>16$ there is no base-$b$ pandigital number whose first $i$ digits form a multiple of $i$ for every $1\\le i\\le b-1$?"
+        },
+        "dependencies": "Lists of natural digits, permutations, prefixes, positional notation and natural divisibility.",
+        "domains": "Use a natural base at least two and a permutation of all digits from zero through one less than the base, with the first entry nonzero. Read a prefix from the most significant digit. Reverse it for the units first convention of Nat.ofDigits. Test each nonempty prefix except the full number.",
+        "evidence": {
+          "audit_sha256": "f02e336649de0ea04888a73a37f0bfca83bfbff221afabb0716c039cdc04915d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9501a9a5d53289f9e2d9543c0fade23951c4229ec4d91f986e9b440aa272fd36"
+        },
+        "nonvacuity": "The base seven example starts with two and ends with three. The table includes three valid permutations in base sixteen. Even bases above the boundary include eighteen and twenty, with nonempty sets of permutations before imposing divisibility.",
+        "preparer": "site-publication-144e108c5c061b5d68fa856954e12c5ff4e84716",
+        "reviewer": "site-review-h_kZYf2rPlBCrMpeslYauC-ewdKTcQ5WvKrbSdyiiek",
+        "source_sha256": "a163cbdf21a9f3c6b7a278bf2b8a2d95486f8a57afc6c814c990925752451933",
+        "target_digest": "f3bba4c35eec5be6b16050f990e442a5a2a0b3abadb76fd4289ee3dcc4b9657c"
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "Chai Wah Wu, OEIS A256112, revision thirty one, lines five through seven, question about even bases above sixteen.",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu posed this question when introducing the sequence. M. F. Hasler clarified the difference from Martin Fuller’s sequence.",
+        "revision": "144e108c5c061b5d68fa856954e12c5ff4e84716",
+        "sha256": "a163cbdf21a9f3c6b7a278bf2b8a2d95486f8a57afc6c814c990925752451933"
+      },
+      "state": "ready",
+      "target_digest": "f3bba4c35eec5be6b16050f990e442a5a2a0b3abadb76fd4289ee3dcc4b9657c"
     }
   }
 }

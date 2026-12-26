@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Pandigitals in some base b",
+      "id": "digits",
+      "lean_fragment": "2 ≤ b ∧ ds.Perm (List.range b) ∧ ds.head? ≠ some 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number formed by the first i digits",
+      "id": "read",
+      "lean_fragment": "Nat.ofDigits b (ds.take i).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1 <= i <= b-1",
+      "id": "prefix",
+      "lean_fragment": "∀ i : ℕ, 1 ≤ i → i ≤ b - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is divisible by i",
+      "id": "divides",
+      "lean_fragment": "i ∣ wuPrefixValue b ds i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b > 16",
+      "id": "strict",
+      "lean_fragment": "∀ b : ℕ, 16 < b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b even",
+      "id": "even",
+      "lean_fragment": "2 ∣ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are no terms",
+      "id": "none",
+      "lean_fragment": "¬ ∃ ds : List ℕ, wuDigits b ds",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-144e108c5c061b5d68fa856954e12c5ff4e84716",
+  "reading": {
+    "en": {
+      "contribution": "The question covers every larger even base and includes arrangements whose last digit is nonzero.",
+      "credit": "Chai Wah Wu posed this question when introducing the sequence. M. F. Hasler clarified the difference from Martin Fuller’s sequence.",
+      "motivation": "Three arrangements work in base sixteen. Does the freedom to leave the last digit unchecked ever suffice again in a larger even base?",
+      "statement": "Is it true that for every even integer $b>16$ there is no base-$b$ pandigital number whose first $i$ digits form a multiple of $i$ for every $1\\le i\\le b-1$?",
+      "title": "Are pandigital numbers with divisible proper prefixes impossible in even bases above sixteen"
+    },
+    "zh": {
+      "contribution": "问题覆盖所有更大的偶数进制，也允许最后一位非零。",
+      "credit": "Chai Wah Wu 提出这个问题并给出了数列。M. F. Hasler 说明了它与 Martin Fuller 所给数列的区别。",
+      "motivation": "在十六进制中有三种排法。最后一位免检的条件，能否让某个更大的偶数进制也出现合格的排法？",
+      "statement": "对每个大于 $16$ 的偶整数 $b$，是否都不存在这样的 $b$ 进制全数字数，使得对每个 $1\\le i\\le b-1$，前 $i$ 位构成的数都是 $i$ 的倍数？",
+      "title": "大于十六的偶数进制中是否不存在每个非空真前缀均能被长度整除的全数字数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-032546-A27B-WuEvenBasePandigitalPrefixes",
+  "review_scope": {
+    "boundary_cases": "Base sixteen and all odd bases lie outside this assertion. One witness in a larger even base would refute it. The last digit need not be zero.",
+    "correspondence": {
+      "conclusion": "No permissible digit list exists in any even base greater than sixteen.",
+      "correspondence": "The outer natural variable ranges over all even bases strictly above sixteen. For each such base the negated existence covers every permutation of its digits with a nonzero first place. Only prefix lengths strictly below the base are tested.",
+      "definitions": "Use a natural base at least two and a permutation of all digits from zero through one less than the base, with the first entry nonzero. Read a prefix from the most significant digit. Reverse it for the units first convention of Nat.ofDigits. Test each nonempty prefix except the full number.",
+      "hypotheses": "Let $b\\ge2$ be an integer. Arrange the digits $0,1,\\ldots,b-1$ in a list $d_1,\\ldots,d_b$, each used exactly once, with $d_1\\ne0$. Read from the left in base $b$, setting $P_0=0$ and $P_i=bP_{i-1}+d_i$. Require $i\\mid P_i$ for $1\\le i\\le b-1$. The value is $P_b$. There is no divisibility test at $i=b$.",
+      "reviewer": "site-review-h_kZYf2rPlBCrMpeslYauC-ewdKTcQ5WvKrbSdyiiek",
+      "scope": "Base sixteen and all odd bases lie outside this assertion. One witness in a larger even base would refute it. The last digit need not be zero.",
+      "source_statement": "Is it true that for every even integer $b>16$ there is no base-$b$ pandigital number whose first $i$ digits form a multiple of $i$ for every $1\\le i\\le b-1$?"
+    },
+    "dependencies": "Lists of natural digits, permutations, prefixes, positional notation and natural divisibility.",
+    "domains": "Use a natural base at least two and a permutation of all digits from zero through one less than the base, with the first entry nonzero. Read a prefix from the most significant digit. Reverse it for the units first convention of Nat.ofDigits. Test each nonempty prefix except the full number.",
+    "nonvacuity": "The base seven example starts with two and ends with three. The table includes three valid permutations in base sixteen. Even bases above the boundary include eighteen and twenty, with nonempty sets of permutations before imposing divisibility.",
+    "preparer": "site-publication-144e108c5c061b5d68fa856954e12c5ff4e84716",
+    "reviewer": "site-review-h_kZYf2rPlBCrMpeslYauC-ewdKTcQ5WvKrbSdyiiek",
+    "source_sha256": "a163cbdf21a9f3c6b7a278bf2b8a2d95486f8a57afc6c814c990925752451933",
+    "target_digest": "f3bba4c35eec5be6b16050f990e442a5a2a0b3abadb76fd4289ee3dcc4b9657c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "Chai Wah Wu, OEIS A256112, revision thirty one, lines five through seven, question about even bases above sixteen.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu posed this question when introducing the sequence. M. F. Hasler clarified the difference from Martin Fuller’s sequence.",
+    "revision": "144e108c5c061b5d68fa856954e12c5ff4e84716",
+    "sha256": "a163cbdf21a9f3c6b7a278bf2b8a2d95486f8a57afc6c814c990925752451933"
+  },
+  "source_digest": "a163cbdf21a9f3c6b7a278bf2b8a2d95486f8a57afc6c814c990925752451933",
+  "sources": {
+    "README.md": {
+      "sha256": "a163cbdf21a9f3c6b7a278bf2b8a2d95486f8a57afc6c814c990925752451933"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.List.Perm.Basic\n\ndef wuPrefixValue (b : ℕ) (ds : List ℕ) (i : ℕ) : ℕ :=\n  Nat.ofDigits b (ds.take i).reverse\n\ndef wuDigits (b : ℕ) (ds : List ℕ) : Prop :=\n  2 ≤ b ∧ ds.Perm (List.range b) ∧ ds.head? ≠ some 0 ∧\n  ∀ i : ℕ, 1 ≤ i → i ≤ b - 1 → i ∣ wuPrefixValue b ds i\n\ndef wishpool_target_prop : Prop :=\n  ∀ b : ℕ, 16 < b → 2 ∣ b → ¬ ∃ ds : List ℕ, wuDigits b ds\n",
+    "state": "preparing",
+    "target_digest": "f3bba4c35eec5be6b16050f990e442a5a2a0b3abadb76fd4289ee3dcc4b9657c"
+  },
+  "target_id": "proposition"
+}
